@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -16,8 +19,13 @@ public class Comment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Positive(message = "Id autora musi być liczbą dodatnią")
-    private int authorId;
+    @ManyToOne
+    @JoinColumn(name = "post_id", nullable = false)
+    private Post post;
+
+    @ManyToOne
+    @JoinColumn(name = "users_id", nullable = false)
+    private User user;
 
     @NotBlank(message = "Treść komentarza nie może być pusta")
     @Size(max = 1000, message = "Treść komentarza może mieć maksymalnie 1000 znaków")
@@ -31,7 +39,6 @@ public class Comment {
 
     public Comment(Integer id, int authorId, String content, Date postedAt) {
         this.id = id;
-        this.authorId = authorId;
         this.content = content;
         this.postedAt = postedAt;
     }
@@ -43,15 +50,7 @@ public class Comment {
     public void setId(Integer id) {
         this.id = id;
     }
-
-    public int getAuthorId() {
-        return authorId;
-    }
-
-    public void setAuthorId(int authorId) {
-        this.authorId = authorId;
-    }
-
+    
     public String getContent() {
         return content;
     }

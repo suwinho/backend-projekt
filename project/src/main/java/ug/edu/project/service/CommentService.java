@@ -26,13 +26,12 @@ public class CommentService {
     }
 
     public List<ShowCommentDto> getComments() {
-        return commentRepository.findAll().stream()
-            .map(commentMapper::toShowDto)
-            .toList();
+        return commentRepository.findAll().stream().map(commentMapper::toShowDto).toList();
     }
 
     public ShowCommentDto getCommentById(Integer id) {
-        return commentMapper.toShowDto(findCommentById(id));
+        Comment comment = commentRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Comment not found: " + id));
+        return commentMapper.toShowDto(comment);
     }
 
     public ShowCommentDto createComment(CreateCommentDto dto) {
@@ -42,18 +41,13 @@ public class CommentService {
     }
 
     public ShowCommentDto updateComment(Integer id, CreateCommentDto dto) {
-        Comment comment = findCommentById(id);
-        comment.setAuthorId(dto.getAuthorId());
-        comment.setContent(dto.getContent());
+        Comment comment = commentRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Comment not found: " + id));
+        comment.setContent(dto.content());
         return commentMapper.toShowDto(commentRepository.save(comment));
     }
 
     public void deleteComment(Integer id) {
-        commentRepository.delete(findCommentById(id));
-    }
-
-    private Comment findCommentById(Integer id) {
-        return commentRepository.findById(id)
-            .orElseThrow(() -> new EntityNotFoundException("Comment not found: " + id));
+        Comment comment = commentRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Comment not found: " + id));
+        commentRepository.delete(comment);
     }
 }

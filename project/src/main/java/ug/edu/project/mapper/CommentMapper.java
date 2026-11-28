@@ -6,34 +6,31 @@ import ug.edu.project.dto.CreateCommentDto;
 import ug.edu.project.dto.ShowCommentDto;
 import ug.edu.project.entity.Comment;
 
-@Component 
+@Component
 public class CommentMapper {
     public Comment toEntity(CreateCommentDto dto) {
         Comment comment = new Comment();
-        comment.setAuthorId(dto.getAuthorId());
-        comment.setContent(dto.getContent());
+        comment.setContent(dto.content());
         return comment;
     }
 
     public Comment toEntity(ShowCommentDto dto) {
         Comment comment = new Comment();
-        comment.setContent(dto.getContent());
-        comment.setPostedAt(dto.getPostedAt());
+        comment.setId(dto.id());
+        comment.setContent(dto.content());
+        comment.setPostedAt(dto.postedAt());
         return comment;
     }
 
     public CreateCommentDto toCreateDto(Comment comment) {
-        CreateCommentDto dto = new CreateCommentDto();
-        dto.setContent(comment.getContent());
-        return dto;
+        return new CreateCommentDto(null, comment.getContent());
     }
 
     public ShowCommentDto toShowDto(Comment comment) {
-        ShowCommentDto dto = new ShowCommentDto();
-        dto.setId(comment.getId());
-        dto.setContent(comment.getContent());
-        dto.setPostedAt(comment.getPostedAt());
-        return dto;
-    }    
+        return new ShowCommentDto(
+            comment.getId(),
+            comment.getContent(),
+            comment.getPostedAt()
+        );
+    }
 }
- 
