@@ -2,16 +2,15 @@ package ug.edu.project.service;
 
 import java.util.Date;
 import java.util.List;
-
-import jakarta.persistence.EntityExistsException;
+import org.springframework.stereotype.Service;
 import jakarta.persistence.EntityNotFoundException;
-import ug.edu.project.dto.CreateCommentDto;
 import ug.edu.project.dto.CreatePostDto;
 import ug.edu.project.dto.ShowPostDto;
 import ug.edu.project.entity.Post;
 import ug.edu.project.mapper.PostMapper;
 import ug.edu.project.repository.PostRepository;
 
+@Service
 public class PostService {
     private final PostRepository postRepository;
     private final PostMapper postMapper;

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Użytkownicy</title>
+</head>
+<body>
+<h1>Użytkownicy</h1>
+
+<form th:action="@{/panel/users}" th:object="${userForm}" method="post">
+    <div>
+        <label for="username">Nazwa użytkownika:</label>
+        <input id="username" type="text" th:field="*{username}">
+        <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="border: 1px solid red"></span>
+    </div>
+    <div>
+        <label for="email">E-mail:</label>
+        <input id="email" type="text" th:field="*{email}">
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="border: 1px solid red"></span>
+    </div>
+    <button type="submit">Dodaj</button>
+</form>
+
+<ul>
+    <li th:each="user : ${users}">
+        <span th:text="${user.id}"></span> -
+        <span th:text="${user.username}"></span>
+        (<span th:text="${user.email}"></span>)
+    </li>
+</ul>
+</body>
+</html>
