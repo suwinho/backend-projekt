@@ -2,14 +2,22 @@ package ug.edu.project.entity;
 
 import jakarta.validation.constraints.Email;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -26,16 +34,28 @@ public class User {
     @Email(message = "Niepoprawny format adresu e-mail")
     private String email;
 
+    @NotNull(message = "Wiek jest wymagany")
+    @Min(value = 13, message = "Wiek musi wynosić co najmniej 13 lat")
+    @Max(value = 120, message = "Wiek może wynosić maksymalnie 120 lat")
+    private Integer age;
+
+    @Enumerated(EnumType.STRING)
+    private UserStatus status = UserStatus.ACTIVE;
+
+    @OneToMany(mappedBy = "author")
+    private List<Comment> comments = new ArrayList<>();
+
     @NotNull(message = "Data utworzenia jest wymagana")
     private Date createdAt;
 
     public User() {
     }
 
-    public User(Integer id, String username, String email, Date createdAt) {
+    public User(Integer id, String username, String email, Integer age, Date createdAt) {
         this.id = id;
         this.username = username;
         this.email = email;
+        this.age = age;
         this.createdAt = createdAt;
     }
 
@@ -61,6 +81,22 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public UserStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(UserStatus status) {
+        this.status = status;
     }
 
     public Date getCreatedAt() {

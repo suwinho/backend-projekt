@@ -23,13 +23,14 @@ public class CommentMapper {
     }
 
     public CreateCommentDto toCreateDto(Comment comment) {
-        return new CreateCommentDto(null, comment.getContent());
+        return new CreateCommentDto(comment.getContent());
     }
 
     public ShowCommentDto toShowDto(Comment comment) {
         return new ShowCommentDto(
             comment.getId(),
             comment.getContent(),
+            comment.getAuthor().getUsername(),
             comment.getPostedAt()
         );
     }

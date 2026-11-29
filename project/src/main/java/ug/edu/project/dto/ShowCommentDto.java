@@ -1,10 +1,11 @@
 package ug.edu.project.dto;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public record ShowCommentDto(
     Integer id,
     String content,
-    Date postedAt
+    String authorUsername,
+    LocalDateTime postedAt
 ) {
 }

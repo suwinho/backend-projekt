@@ -18,6 +18,11 @@
         <input id="email" type="text" th:field="*{email}">
         <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="border: 1px solid red"></span>
     </div>
+    <div>
+        <label for="age">Wiek:</label>
+        <input id="age" type="number" th:field="*{age}">
+        <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="border: 1px solid red"></span>
+    </div>
     <button type="submit">Dodaj</button>
 </form>
 
@@ -25,7 +30,8 @@
     <li th:each="user : ${users}">
         <span th:text="${user.id}"></span> -
         <span th:text="${user.username}"></span>
-        (<span th:text="${user.email}"></span>)
+        (<span th:text="${user.email}"></span>,
+        <span th:text="${user.age}"></span> lat)
     </li>
 </ul>
 </body>

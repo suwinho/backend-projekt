@@ -1,16 +1,16 @@
 package ug.edu.project.entity;
 
-import java.util.Date;
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -19,26 +19,23 @@ public class Comment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "post_id", nullable = false)
-    private Post post;
-
-    @ManyToOne
-    @JoinColumn(name = "users_id", nullable = false)
-    private User user;
-
     @NotBlank(message = "Treść komentarza nie może być pusta")
     @Size(max = 1000, message = "Treść komentarza może mieć maksymalnie 1000 znaków")
     private String content;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id", nullable = false)
+    private User author;
+
     @NotNull(message = "Data publikacji jest wymagana")
-    private Date postedAt;
+    private LocalDateTime postedAt;
 
     public Comment() {
     }
 
-    public Comment(Integer id, int authorId, String content, Date postedAt) {
+    public Comment(Integer id, User author, String content, LocalDateTime postedAt) {
         this.id = id;
+        this.author = author;
         this.content = content;
         this.postedAt = postedAt;
     }
@@ -50,7 +47,15 @@ public class Comment {
     public void setId(Integer id) {
         this.id = id;
     }
-    
+
+    public User getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(User author) {
+        this.author = author;
+    }
+
     public String getContent() {
         return content;
     }
@@ -59,11 +64,11 @@ public class Comment {
         this.content = content;
     }
 
-    public Date getPostedAt() {
+    public LocalDateTime getPostedAt() {
         return postedAt;
     }
 
-    public void setPostedAt(Date postedAt) {
+    public void setPostedAt(LocalDateTime postedAt) {
         this.postedAt = postedAt;
     }
 }
