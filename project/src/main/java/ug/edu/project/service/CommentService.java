@@ -53,12 +53,10 @@ public class CommentService {
     }
 
     public List<ShowCommentDto> getCommentsByUserId(Integer userId) {
-    if (!userRepository.existsById(userId)) {
-        throw new EntityNotFoundException("Not found user with id: " + userId);
-    }
-    return commentRepository.findByAuthorId(userId).stream()
-            .map(commentMapper::toShowDto)
-            .toList();
+        if (!userRepository.existsById(userId)) {
+            throw new EntityNotFoundException("Not found user with id: " + userId);
+        }
+        return commentRepository.findByAuthorId(userId);
     }
     
     public ShowCommentDto addComment(Integer userId, CreateCommentDto dto) {

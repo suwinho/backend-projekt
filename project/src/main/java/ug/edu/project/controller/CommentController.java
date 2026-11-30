@@ -28,28 +28,28 @@ public class CommentController {
     }
 
     @GetMapping("")
-    public ResponseEntity<List<ShowCommentDto>> getPosts() {
+    public ResponseEntity<List<ShowCommentDto>> getComments() {
         List<ShowCommentDto> dto = commentService.getComments();
         return ResponseEntity.ok(dto);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ShowCommentDto> getUserById(@PathVariable Integer id) {
+    public ResponseEntity<ShowCommentDto> getCommentById(@PathVariable Integer id) {
         return ResponseEntity.ok(commentService.getCommentById(id));
     }
 
     @PostMapping
-    public ResponseEntity<ShowCommentDto> createUser(@Valid @RequestBody CreateCommentDto dto) {
+    public ResponseEntity<ShowCommentDto> createComment(@Valid @RequestBody CreateCommentDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(commentService.createComment(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ShowCommentDto> updateUser(@PathVariable Integer id, @Valid @RequestBody CreateCommentDto dto) {
+    public ResponseEntity<ShowCommentDto> updateComment(@PathVariable Integer id, @Valid @RequestBody CreateCommentDto dto) {
         return ResponseEntity.ok(commentService.updateComment(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteComment(@PathVariable Integer id) {
         commentService.deleteComment(id);
         return ResponseEntity.noContent().build();
     }

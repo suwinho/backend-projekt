@@ -2,6 +2,7 @@ package ug.edu.project.controller;
 
 import java.util.List;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -45,7 +46,7 @@ public class UserController {
     })
     @GetMapping("")
     public ResponseEntity<Page<ShowUserDto>> getUsers(
-            Pageable pageable,
+            @ParameterObject Pageable pageable,
             @RequestParam(required = false) UserStatus status) {
         return ResponseEntity.ok(userService.getUsers(pageable, status));
     }
@@ -93,11 +94,22 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "Pobierz komentarze użytkownika", description = "Zwraca listę komentarzy użytkownika o podanym ID lub 404, jeśli użytkownik nie istnieje")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Zwrócono listę komentarzy użytkownika"),
+        @ApiResponse(responseCode = "404", description = "Nie znaleziono użytkownika")
+    })
     @GetMapping("/{userId}/comments")
     public ResponseEntity<List<ShowCommentDto>> getUserComments(@PathVariable Integer userId) {
         return ResponseEntity.ok(commentService.getCommentsByUserId(userId));
     }
 
+    @Operation(summary = "Dodaj komentarz użytkownika", description = "Tworzy nowy komentarz przypisany do użytkownika o podanym ID")
+    @ApiResponses({
+        @ApiResponse(responseCode = "201", description = "Utworzono komentarz"),
+        @ApiResponse(responseCode = "400", description = "Błąd walidacji danych wejściowych"),
+        @ApiResponse(responseCode = "404", description = "Nie znaleziono użytkownika")
+    })
     @PostMapping("/{userId}/comments")
     public ResponseEntity<ShowCommentDto> addComment(
             @PathVariable Integer userId,
