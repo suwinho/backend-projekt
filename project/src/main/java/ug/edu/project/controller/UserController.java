@@ -1,11 +1,11 @@
 package ug.edu.project.controller;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -68,7 +68,8 @@ public class UserController {
     })
     @PostMapping
     public ResponseEntity<ShowUserDto> createUser(@Valid @RequestBody CreateUserDto dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(dto));
+        ShowUserDto created = userService.createUser(dto);
+        return ResponseEntity.created(URI.create("/user/" + created.id())).body(created);
     }
 
     @Operation(summary = "Zaktualizuj użytkownika", description = "Aktualizuje dane użytkownika o podanym ID")
@@ -114,6 +115,7 @@ public class UserController {
     public ResponseEntity<ShowCommentDto> addComment(
             @PathVariable Integer userId,
             @Valid @RequestBody CreateCommentDto dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(commentService.addComment(userId, dto));
+        ShowCommentDto created = commentService.addComment(userId, dto);
+        return ResponseEntity.created(URI.create("/comments/" + created.id())).body(created);
     }
 }

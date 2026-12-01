@@ -49,6 +49,9 @@ public class UserService {
 
     public ShowUserDto updateUser(Integer id, CreateUserDto dto) {
         User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Not found user with this id " + id));
+        if (user.getStatus() == UserStatus.BLOCKED) {
+            throw new IllegalStateException("Zablokowanego użytkownika nie można modyfikować");
+        }
         user.setUsername(dto.username());
         user.setEmail(dto.email());
         user.setAge(dto.age());
